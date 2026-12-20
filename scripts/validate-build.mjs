@@ -46,7 +46,14 @@ function withoutDeploymentBase(pathname) {
 }
 
 const allFiles = walk(dist);
-const htmlFiles = allFiles.filter((file) => file.endsWith('.html'));
+// Google's ownership token is served verbatim at the site root, outside the page sitemap.
+const verificationName = 'googledafe518fc187fb71.html';
+const verificationFile = join(dist, verificationName);
+if (!existsSync(verificationFile) || contentFor(verificationFile) !== 'google-site-verification: ' + verificationName) {
+  errors.push('Missing or invalid Google Search Console verification file.');
+}
+
+const htmlFiles = allFiles.filter((file) => file.endsWith('.html') && file !== verificationFile);
 const routes = new Set(htmlFiles.map(routeFor));
 const titles = new Map();
 const descriptions = new Map();
