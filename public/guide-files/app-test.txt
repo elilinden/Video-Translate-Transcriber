@@ -1,0 +1,23 @@
+A short test for a multilingual transcription app
+
+Use an ordinary recording and a harder passage in the language you actually need. Make a copy of this sheet for each app. Check that you can use the recording in the selected processing mode.
+
+Test line
+“Meet Ana at Gate B fifteen. Wait, B fifty. She has the blue bag.”
+
+App and version _______________________  Device _____________________
+Spoken language(s) ____________________  Output language ____________
+Must the audio stay local? ____________  Required file ______________
+
+Check the result
+[ ] The name is Ana.
+[ ] B15 and B50 can be distinguished.
+[ ] The correction is clear, and the final gate is B50.
+[ ] The final gate appears when the speaker corrects it.
+[ ] The blue bag is mentioned.
+[ ] You can fix a name and a timestamp.
+[ ] The recipient can open the format you need.
+[ ] Language, upload requirements and cost fit this job.
+
+Time spent fixing the draft ______________
+One thing to check on a longer clip _________________________________

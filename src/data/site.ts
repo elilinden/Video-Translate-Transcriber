@@ -21,13 +21,13 @@ export const site = {
   name: 'Video Transcriber: Subtitles',
   shortName: 'Video Transcriber: Subtitles',
   description:
-    'Transcribe spoken video, translate it into the language you need, and create thoughtfully timed subtitles.',
-  announcement: 'Made for clear, share-ready video',
+    'Turn speech into editable subtitles on iPhone or iPad. Translate the text, then export an SRT file or a captioned video.',
+  announcement: 'For iPhone and iPad',
   appPath: 'https://apps.apple.com/us/app/video-transcriber-subtitles/id6790999008',
   nav: [
-    { href: 'https://apps.apple.com/us/app/video-transcriber-subtitles/id6790999008', label: 'View on the App Store' },
     { href: '/how-it-works', label: 'How it works' },
     { href: '/features', label: 'Features' },
+    { href: '/guides', label: 'Guides' },
     { href: '/pricing', label: 'Pricing' },
   ],
   languages: [
@@ -47,6 +47,7 @@ export const site = {
     'Portuguese (Brazil)',
     'Russian',
     'Spanish',
+    'Swedish',
     'Thai',
     'Turkish',
     'Ukrainian',
@@ -57,11 +58,11 @@ export const site = {
       name: 'Weekly',
       price: '$4.99',
       cadence: 'per week',
-      trial: '3 days free',
-      note: 'Full access. Cancel anytime.',
+      trial: '3-day trial if eligible',
+      note: 'Renews weekly until canceled. Cloud Time is a separate balance.',
     },
     lifetime: {
-      name: 'Lifetime',
+      name: 'Lifetime Access',
       price: '$59.99',
       cadence: 'one time',
       trial: 'No subscription',
@@ -99,9 +100,9 @@ export const pageMetadata = {
   home: {
     pathname: '/',
     label: 'Home',
-    title: 'Video Transcriber: Subtitles — Clear subtitles for every video',
+    title: 'Translate video and export SRT subtitles | Video Transcriber',
     description:
-      'Transcribe and translate spoken video, fine-tune subtitles, and make a version your audience can follow.',
+      'Create subtitles from speech on iPhone or iPad. Review the timing, translate the lines and export a subtitle file or a new video with captions.',
   },
   app: {
     pathname: '/app',
@@ -113,16 +114,16 @@ export const pageMetadata = {
   howItWorks: {
     pathname: '/how-it-works',
     label: 'How it works',
-    title: 'How it works — Video Transcriber: Subtitles',
+    title: 'How to translate a video and export an SRT file on iPhone',
     description:
-      'See the simple flow for turning a video into timed, styled subtitles in another language.',
+      'Follow an English-to-Spanish example from video import to an editable SRT file or a new video with subtitles visible during playback.',
   },
   features: {
     pathname: '/features',
     label: 'Features',
     title: 'Subtitle features for iPhone — Video Transcriber: Subtitles',
     description:
-      'Explore timed transcripts, hard-to-hear audio support, translation, and subtitle styling controls for iPhone.',
+      'Review timed transcripts, compare translations and style subtitles on iPhone and iPad. Choose on-device transcription or optional Cloud processing.',
   },
   pricing: {
     pathname: '/pricing',
@@ -164,12 +165,22 @@ export const pricingFaqs = [
   },
   {
     question: 'What does lifetime access mean?',
-    answer: 'Lifetime is a one-time purchase option. It does not renew as a subscription.',
+    answer: 'Lifetime Access is a one-time purchase. It does not renew, cancel an existing weekly subscription or provide unlimited Cloud Time.',
+  },
+  {
+    question: 'What is Cloud Time?',
+    answer:
+      'Cloud Time is a separate balance for optional High Accuracy Cloud transcription. Check the current balance and offer in the app before starting. Private On-Device transcription uses no Cloud Time.',
+  },
+  {
+    question: 'Where is my video processed?',
+    answer:
+      'Private On-Device keeps your media and transcription on your device. High Accuracy Cloud sends an audio copy for transcription. Your video stays on your device. Translation, editing and final rendering happen locally.',
   },
   {
     question: 'Can I restore a previous purchase?',
     answer:
-      'Yes. The app includes a Restore Purchases option for purchases associated with your Apple Account.',
+      'Yes. Use Restore Purchases with the Apple Account you used to buy eligible access. Check your Cloud Time balance separately in the app.',
   },
 ] as const;
 
@@ -210,7 +221,8 @@ export function absoluteUrl(pathname = '/') {
 
 export function withBase(pathname = '/') {
   if (!pathname.startsWith('/')) return pathname;
-  return siteBasePath + pathname;
+  const path = pathname.endsWith('/') || pathname.includes('.') ? pathname : pathname + '/';
+  return siteBasePath + path;
 }
 
 export function isNoindexPath(pathname: string) {

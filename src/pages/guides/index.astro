@@ -1,0 +1,33 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+import { groups, guides, guideHref } from '../../data/guides';
+export const prerender = true;
+---
+<GuidesLayout>
+  <div class="vt-index">
+    <header class="vt-intro">
+      <p class="vt-kicker">Video Transcriber: Subtitles</p>
+      <h1>Video transcription and subtitle guides</h1>
+      <p>Turn a saved clip into words, translate the parts that matter and share the right file. Follow a worked example or download the practice files.</p>
+      <nav class="vt-topics" aria-label="Guide categories">
+        {groups.map((group,i) => <a href={'#topic-' + (i+1)}>{group}</a>)}
+      </nav>
+    </header>
+    {groups.map((group,i) => (
+      <section class="vt-section" id={'topic-' + (i+1)}>
+        <h2>{group}</h2>
+        <ol>
+          {guides.filter(g=>g.group === group).map(g=>(
+            <li>
+              <a href={guideHref(g.slug)}>
+                <span class="vt-number" aria-hidden="true">{String(g.order).padStart(2,'0')}</span>
+                <span><strong>{g.title}</strong><span class="vt-summary">{g.standfirst}</span></span>
+                <span class="vt-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</GuidesLayout>

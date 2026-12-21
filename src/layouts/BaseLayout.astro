@@ -27,6 +27,7 @@ const schemas = structuredDataForPage(page);
     <meta name="theme-color" content="#f7f7fb" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="alternate icon" href={withBase('/favicon.ico')} sizes="any" />

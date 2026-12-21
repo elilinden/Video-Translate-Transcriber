@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import '../styles/guides.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { absoluteUrl, site, withBase } from '../data/site';
+import { guideHref, guides, type Guide } from '../data/guides';
+interface Props { guide?: Guide }
+const { guide } = Astro.props;
+const title = guide?.seoTitle ?? 'Video transcription and subtitle guides for iPhone and iPad';
+const description = guide?.description ?? 'Learn to transcribe a video, translate captions, edit timing and choose an export. Download subtitle examples and worksheets for your own projects.';
+const canonical = absoluteUrl(guide ? '/guides/' + guide.slug : '/guides');
+const root = absoluteUrl('/');
+const social = absoluteUrl(site.seo.socialImagePath);
+const parts = [
+  { name: 'Home', item: root },
+  { name: 'Guides', item: absoluteUrl('/guides') },
+  ...(guide ? [{ name: guide.title, item: canonical }] : [])
+];
+const pageId = canonical + '#webpage';
+const schema = { '@context': 'https://schema.org' };
+const schemas: Record<string, unknown>[] = [
+  { ...schema, '@type': 'WebPage', '@id': pageId, url: canonical, name: title,
+    description, inLanguage: 'en', isPartOf: { '@id': root + '#website' },
+    breadcrumb: { '@id': canonical + '#breadcrumbs' }, mainEntity: { '@id': canonical + (guide ? '#post' : '#list') } },
+  { ...schema, '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumbs',
+    itemListElement: parts.map((part, i) => ({ '@type': 'ListItem', position: i + 1, ...part })) },
+  guide ? { ...schema, '@type': 'BlogPosting', '@id': canonical + '#post', mainEntityOfPage: { '@id': pageId },
+    headline: guide.title, url: canonical, image: social, description, inLanguage: 'en', articleSection: guide.group,
+    publisher: { '@type': 'Person', name: 'Eli Linden', url: root },
+    ...(guide.publishedOn && { datePublished: guide.publishedOn }),
+    ...(guide.updatedOn && { dateModified: guide.updatedOn }) }
+    : { ...schema, '@type': 'ItemList', '@id': canonical + '#list', name: title,
+        itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i+1,
+          name: g.title, url: absoluteUrl('/guides/' + g.slug) })) }
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f7f7fb" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate icon" href={withBase('/favicon.ico')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <meta property="og:type" content={guide ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.seo.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={social} />
+    <meta property="og:image:alt" content="Video Transcriber: Subtitles app preview" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={social} />
+    {schemas.map(data => <JsonLd data={data} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header />
+    <main id="main-content" class="vt-guides shell">
+      <nav aria-label="Breadcrumb" class="vt-crumbs">
+        <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span>
+        {guide ? <><a href={guideHref()}>Guides</a><span aria-hidden="true">/</span><span aria-current="page">{guide.title}</span></> : <span aria-current="page">Guides</span>}
+      </nav>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

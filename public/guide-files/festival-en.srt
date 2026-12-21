@@ -1,0 +1,11 @@
+1
+00:00:00,200 --> 00:00:02,700
+How many people came yesterday?
+
+2
+00:00:03,000 --> 00:00:04,600
+150,000.
+
+3
+00:00:05,000 --> 00:00:07,900
+More people will come tomorrow.

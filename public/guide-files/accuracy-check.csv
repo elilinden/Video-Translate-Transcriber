@@ -1,0 +1,8 @@
+﻿Item,What should survive,"Draft A (1 correct, 0 wrong)","Draft B (1 correct, 0 wrong)",What to check in the recording
+Name,Noor,0,1,Confirm spelling with the speaker.
+Quantity,15,0,1,Replay the first number.
+Rejection,Not 50,0,1,Make sure the instruction does not reverse.
+Color,Blue,1,1,Compare the spoken adjective.
+Destination,Side door,1,1,Include the final clarification.
+Repair time in seconds,Measure from first review to usable draft,,,Try both on the same source.
+,,,,

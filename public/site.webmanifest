@@ -2,13 +2,13 @@
   "name": "Video Transcriber: Subtitles",
   "short_name": "Video Transcriber: Subtitles",
   "description": "Transcription, translation, and timed subtitles for spoken video.",
-  "start_url": "./app",
+  "start_url": "./app/",
   "display": "standalone",
   "background_color": "#f7f7fb",
   "theme_color": "#f7f7fb",
   "icons": [
     {
-      "src": "/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

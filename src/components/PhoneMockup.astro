@@ -5,13 +5,13 @@ interface Props {
 
 const { variant = 'transcript' } = Astro.props;
 const labels = {
-  transcript: { top: 'New translation', badge: 'English → Spanish', title: 'A better way to', accent: 'follow every word.', chip: 'Transcribing audio' },
-  style: { top: 'Subtitle style', badge: 'Spanish • 1:28', title: 'Readable by', accent: 'design.', chip: 'Color & placement' },
-  ready: { top: 'Video ready', badge: 'Captions included', title: 'Ready to', accent: 'share.', chip: 'Export complete' },
+  transcript: { top: 'New translation', badge: 'English → Spanish', title: 'El tren sale', accent: 'a las siete.', chip: 'Translated subtitles' },
+  style: { top: 'Subtitle style', badge: 'Spanish • 0:05', title: 'El tren sale', accent: 'a las siete.', chip: 'Color & placement' },
+  ready: { top: 'Video ready', badge: 'Captions included', title: 'El tren sale', accent: 'a las siete.', chip: 'Export complete' },
 }[variant];
 ---
 
-<div class={`phone phone-${variant}`} aria-label={`${labels.top} app preview`} role="img">
+<div class={`phone phone-${variant}`} aria-label={`${labels.top}. Spanish subtitle example. ${labels.title} ${labels.accent}`} role="img">
   <div class="phone-top"><span>9:41</span><span class="dynamic-island"></span><span class="signal"></span></div>
   <div class="phone-screen">
     <div class="phone-title-row"><span class="back-arrow" aria-hidden="true">‹</span><strong>{labels.top}</strong><span></span></div>

@@ -97,7 +97,14 @@ for (const file of htmlFiles) {
     if (!href || href.startsWith('#') || /^(?:https?:|mailto:|tel:)/.test(href)) continue;
     const target = withoutDeploymentBase(href.split('#')[0].split('?')[0] || route);
     linkChecks += 1;
-    if (!routes.has(target)) errors.push(route + ': broken internal link ' + href + '.');
+    if (/^\/guide-files\/[a-z0-9-]+\.(?:srt|vtt|csv|txt)$/.test(target)) {
+      const asset = join(dist, target.slice(1));
+      if (!existsSync(asset) || !statSync(asset).isFile() || !statSync(asset).size) {
+        errors.push(route + ': missing guide download ' + href + '.');
+      }
+    } else if (!routes.has(target.replace(/\/$/, '') || '/')) {
+      errors.push(route + ': broken internal link ' + href + '.');
+    }
   }
 
   const images = html.matchAll(/<img\b[^>]*>/gi);

@@ -10,17 +10,17 @@ import { featureCards, site, withBase } from '../data/site';
     <div class="shell hero-grid">
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow"><span class="pulse-dot"></span>{site.announcement}</p>
-        <h1>Make every word <em>land.</em></h1>
-        <p class="hero-lede">Transcribe and translate spoken video, fine-tune the subtitles, and make a version your audience can actually follow.</p>
+        <h1>Translate video. <em>Save subtitles.</em></h1>
+        <p class="hero-lede">Edit each line as your video plays. Export an SRT file for another editor or a new video with the captions built in.</p>
         <div class="button-row">
           <a class="button" href={withBase(site.appPath)}>View on the App Store <span aria-hidden="true">↗</span></a>
           <a class="text-link" href={withBase('/how-it-works')}>See how it works <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="micro-copy">Choose from 20 supported languages. Keep the edit simple.</p>
+        <p class="micro-copy">Choose on-device or optional Cloud transcription. Language availability varies by device and language pair.</p>
       </div>
       <div class="hero-art" aria-label="Video Transcriber: Subtitles app preview">
         <span class="hero-sticker sticker-one">SPEAK<br />FREELY</span>
-        <span class="hero-sticker sticker-two">20<br />LANGUAGES</span>
+        <span class="hero-sticker sticker-two">SRT<br />+ VIDEO</span>
         <PhoneMockup variant="transcript" />
         <span class="hero-orbit orbit-one" aria-hidden="true"></span>
         <span class="hero-orbit orbit-two" aria-hidden="true"></span>
@@ -42,7 +42,7 @@ import { featureCards, site, withBase } from '../data/site';
     <div class="shell">
       <div class="split-heading">
         <p class="eyebrow">ONE CLEAR FLOW</p>
-        <h2>Get from spoken video to subtitles that feel considered.</h2>
+        <h2>From a spoken sentence to a timed subtitle.</h2>
         <a class="text-link" href={withBase('/how-it-works')}>The full process <span aria-hidden="true">↗</span></a>
       </div>
       <div class="feature-grid">
@@ -70,10 +70,28 @@ import { featureCards, site, withBase } from '../data/site';
     </div>
   </section>
 
+  <section class="shell vt-picks" aria-labelledby="vt-picks-title">
+    <p class="eyebrow">SUBTITLE GUIDES</p>
+    <h2 id="vt-picks-title">What would you like to do?</h2>
+    <ul>
+      <li><a href={withBase('/guides/best-multilingual-video-transcription-app/')}>Compare apps for different languages</a></li>
+      <li><a href={withBase('/guides/video-to-text-iphone/')}>Copy the words from a video</a></li>
+      <li><a href={withBase('/guides/translate-video-to-english-iphone/')}>Translate a video into English</a></li>
+    </ul>
+    <a class="text-link" href={withBase('/guides/')}>Browse all guides <span aria-hidden="true">→</span></a>
+  </section>
+  <style>
+    .vt-picks {padding-top:clamp(3rem,7vw,6rem)}
+    .vt-picks h2 {font-size:clamp(2rem,4vw,3.5rem);margin-top:.8rem;line-height:1.08}
+    .vt-picks ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;list-style:none;padding:0;margin:2rem 0}
+    .vt-picks li a {display:block;height:100%;border-top:2px solid var(--violet);padding-block:1rem;color:var(--violet-dark);font-size:1.17rem;line-height:1.36;font-weight:700;letter-spacing:-.02em}
+    .vt-picks li a:hover {text-decoration:underline;text-underline-offset:.2em}
+  </style>
+
   <section class="closing-cta section-pad">
     <div class="shell closing-card">
       <p class="eyebrow">READY WHEN YOU ARE</p>
-      <h2>Give your video a language everyone can follow.</h2>
+      <h2>Keep your original. Share a captioned copy.</h2>
       <a class="button" href={withBase(site.appPath)}>View on the App Store <span aria-hidden="true">↗</span></a>
     </div>
   </section>

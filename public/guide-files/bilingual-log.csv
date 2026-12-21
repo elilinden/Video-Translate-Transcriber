@@ -1,0 +1,5 @@
+﻿Section,Speaker,Spoken language,Section offset (seconds),Start in section (seconds),End in section (seconds),Start in original (seconds),End in original (seconds),Words as spoken,Subtitle for audience,Needs review
+Intro,Host,Spanish,0,1,4,1,4,Bienvenidos a la cocina.,Welcome to the kitchen.,No
+Demo,Guest,English,130,3,6,133,136,Start with the onions.,Start with the onions.,No
+Demo,Guest,Spanish and English,130,7,11,137,141,"Poné el horno a three fifty, que ya vienen.",Set the oven to 350. They’re almost here.,Verify unit with guest
+,,,,,,,,,,

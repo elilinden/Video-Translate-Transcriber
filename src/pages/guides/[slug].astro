@@ -1,0 +1,51 @@
+---
+import GuidesLayout from '../../layouts/GuidesLayout.astro';
+import { site, withBase } from '../../data/site';
+import { articles, findGuide, guideHref, guideStoreUrl, publishedTool } from '../../data/guides';
+export const prerender = true;
+export function getStaticPaths() {
+  return articles.map(item => ({ params: { slug: item.frontmatter.slug }, props: { item } }));
+}
+interface Props { item: (typeof articles)[number] }
+const { item } = Astro.props;
+const { Content, frontmatter: guide } = item;
+const dateLabel = (date: string) => new Date(date).toLocaleDateString('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+});
+const hasTimingTool = guide.slug === 'subtitles-drift-out-of-sync' && publishedTool('fix-srt-timing');
+const hasExportGuide = ['srt-vs-vtt','youtube-translated-subtitles-srt','subtitles-missing-after-sharing'].includes(guide.slug) && publishedTool('export-srt-iphone');
+---
+<GuidesLayout guide={guide}>
+  <article class="vt-story">
+    <header>
+      <p class="vt-kicker">{guide.group}</p>
+      <h1>{guide.title}</h1>
+      <p class="vt-byline">Published by Eli Linden, developer of {site.name}
+        {guide.publishedOn && <> · <time datetime={guide.publishedOn}>{dateLabel(guide.publishedOn)}</time></>}
+        {guide.updatedOn && <> · Updated <time datetime={guide.updatedOn}>{dateLabel(guide.updatedOn)}</time></>}
+      </p>
+    </header>
+    <div class="vt-copy"><Content /></div>
+    {guide.downloads.length > 0 && <section class="vt-files">
+      <h2>Practice files</h2>
+      <ul>{guide.downloads.map(d=><li>
+        <a href={withBase('/guide-files/' + d.file)} download={d.file}>
+          <span>{d.label}</span><span>{d.file.split('.').pop()?.toUpperCase()} ↓</span>
+        </a>
+      </li>)}</ul>
+    </section>}
+    {hasTimingTool && <p class="vt-extra"><a href={withBase('/fix-srt-timing')}>Move every cue by a fixed amount with the SRT timing tool</a></p>}
+    {hasExportGuide && <p class="vt-extra"><a href={withBase('/export-srt-iphone')}>How to export an SRT file on iPhone</a></p>}
+    <aside class="vt-cta" aria-label="Get the app">
+      <div><strong>{site.name}</strong>
+        <p>iPhone and iPad · Free download with in-app purchases. <a href={withBase('/pricing')}>Access options</a></p>
+      </div>
+      <a class="button button-dark" href={guideStoreUrl}>View on the App Store <span aria-hidden="true">↗</span></a>
+    </aside>
+    <nav class="vt-more" aria-label="Related guides">
+      <h2>Related guides</h2>
+      {guide.related.map(slug => <a href={guideHref(slug)}>{findGuide(slug).title}</a>)}
+      <a class="vt-all" href={guideHref()}>All guides <span aria-hidden="true">→</span></a>
+    </nav>
+  </article>
+</GuidesLayout>
