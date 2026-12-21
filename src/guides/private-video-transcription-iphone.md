@@ -22,7 +22,7 @@ There’s a second question worth asking before you board a flight or open a sen
 | Action | What happens |
 | --- | --- |
 | Transcribe with Private On-Device | Speech recognition uses the device. The app keeps the video and transcript content local for transcription. |
-| Choose High Accuracy Cloud | The app uploads an audio copy. The original video stays local. Cloud processing can involve temporary storage of audio, text and timing data. |
+| Choose High Accuracy | The app uploads an audio copy. The original video stays local. Cloud processing can involve temporary storage of audio, text and timing data. |
 | Translate or render a video | These steps run on the device. A language model may need to download first. |
 | Save or share the result | The destination matters. A synced photo library, cloud folder or messaging app can send the result elsewhere. |
 

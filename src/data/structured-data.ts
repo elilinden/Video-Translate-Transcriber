@@ -58,14 +58,30 @@ export function structuredDataForPage(page: PageKey): JsonLd[] {
     });
   }
 
-  if (page === 'features') {
+  if (page === 'home' || page === 'features') {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'MobileApplication',
       name: site.name,
-      operatingSystem: 'iOS',
-      description: metadata.description,
+      operatingSystem: 'iOS, iPadOS',
+      '@id': absoluteUrl('/') + '#app',
+      applicationCategory: 'MultimediaApplication',
+      installUrl: 'https://apps.apple.com/app/id6790999008',
+      description: site.description,
+      url: absoluteUrl('/'),
+    });
+  }
+
+  if (page === 'timing') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'SRT subtitle timing tool',
       url: canonicalUrl,
+      description: metadata.description,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any',
+      isAccessibleForFree: true,
     });
   }
 

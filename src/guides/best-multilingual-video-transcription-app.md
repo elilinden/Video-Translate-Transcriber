@@ -40,7 +40,7 @@ A third viewer is learning Spanish. They want to see *cortá la cebolla* and “
 
 ## When the iPhone app is worth opening
 
-Video Transcriber makes sense when you own the clip, can import it from Photos or Files and expect to make corrections. You can keep transcription on your device with Private On-Device. The optional High Accuracy Cloud mode sends an audio copy for speech recognition. Translation and rendering happen on the device.
+Video Transcriber makes sense when you own the clip, can import it from Photos or Files and expect to make corrections. You can keep transcription on your device with Private On-Device. The optional High Accuracy mode sends an audio copy for speech recognition. Translation and rendering happen on the device.
 
 For someone watching a clip once, Apple’s built-in option may be enough. For a file whose audio must stay local, rule out upload-based workflows before comparing anything else. For a new spoken soundtrack, look for a dubbing tool.
 

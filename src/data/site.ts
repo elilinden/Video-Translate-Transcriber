@@ -23,11 +23,13 @@ export const site = {
   description:
     'Turn speech into editable subtitles on iPhone or iPad. Translate the text, then export an SRT file or a captioned video.',
   announcement: 'For iPhone and iPad',
-  appPath: 'https://apps.apple.com/us/app/video-transcriber-subtitles/id6790999008',
+  appPath: 'https://apps.apple.com/app/apple-store/id6790999008?pt=128445076&ct=video_site&mt=8',
+  timingAppPath: 'https://apps.apple.com/app/apple-store/id6790999008?pt=128445076&ct=video_srt&mt=8',
   nav: [
     { href: '/how-it-works', label: 'How it works' },
     { href: '/features', label: 'Features' },
     { href: '/guides', label: 'Guides' },
+    { href: '/fix-srt-timing', label: 'Free SRT tool' },
     { href: '/pricing', label: 'Pricing' },
   ],
   languages: [
@@ -111,10 +113,22 @@ export const pageMetadata = {
     description:
       'Open Video Transcriber: Subtitles to prepare a video for transcription, translation, and subtitles.',
   },
+  timing: {
+    pathname: '/fix-srt-timing',
+    label: 'Free SRT timing tool',
+    title: 'Fix SRT subtitle timing online for free | Video Transcriber',
+    description: 'Shift an SRT file earlier or later by a fixed delay. Preview the new times and download a corrected copy. Your file stays in your browser.',
+  },
+  exportGuide: {
+    pathname: '/export-srt-iphone',
+    label: 'Export SRT on iPhone',
+    title: 'How to export an SRT file on iPhone | Video Transcriber',
+    description: 'Save subtitles to Files on iPhone or iPad. Check a Spanish SRT example, compare it with a captioned video and learn how to verify the timing.',
+  },
   howItWorks: {
     pathname: '/how-it-works',
     label: 'How it works',
-    title: 'How to translate a video and export an SRT file on iPhone',
+    title: 'How to translate video subtitles on iPhone and iPad',
     description:
       'Follow an English-to-Spanish example from video import to an editable SRT file or a new video with subtitles visible during playback.',
   },
@@ -170,12 +184,12 @@ export const pricingFaqs = [
   {
     question: 'What is Cloud Time?',
     answer:
-      'Cloud Time is a separate balance for optional High Accuracy Cloud transcription. Check the current balance and offer in the app before starting. Private On-Device transcription uses no Cloud Time.',
+      'Cloud Time is a separate balance for cloud transcription with High Accuracy. Check the current balance and offer in the app before starting. Private On-Device transcription uses no Cloud Time.',
   },
   {
     question: 'Where is my video processed?',
     answer:
-      'Private On-Device keeps your media and transcription on your device. High Accuracy Cloud sends an audio copy for transcription. Your video stays on your device. Translation, editing and final rendering happen locally.',
+      'Private On-Device transcribes locally. High Accuracy sends an audio copy for cloud transcription. Translation, editing and final rendering happen on your device.',
   },
   {
     question: 'Can I restore a previous purchase?',
@@ -196,14 +210,14 @@ export const featureCards = [
     eyebrow: 'TRANSLATE',
     title: 'Choose the language your audience needs.',
     description:
-      'Move between supported languages without turning your editing flow into a complicated project.',
+      'Compare the original transcript with the translated line. Play the clip to check names and timing.',
     number: '02',
   },
   {
-    eyebrow: 'STYLE',
-    title: 'Make the words feel like your video.',
+    eyebrow: 'EXPORT',
+    title: 'Save a video or a subtitle file.',
     description:
-      'Tune placement, size, color, and background treatment, then keep the subtitles easy to read on screen.',
+      'Style a captioned copy for sharing, or save a timed SRT file to use in a compatible editor.',
     number: '03',
   },
 ] as const;

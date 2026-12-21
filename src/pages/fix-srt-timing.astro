@@ -1,0 +1,610 @@
+---
+import { site, absoluteUrl, withBase, pageMetadata } from '../data/site';
+import { structuredDataForPage } from '../data/structured-data';
+import JsonLd from '../components/JsonLd.astro';
+const meta=pageMetadata.timing;
+const canonical = absoluteUrl(meta.pathname);
+const shareImage = absoluteUrl('/srt-timing-share.png');
+const shareAlt = 'Moving the first caption from 2.25 seconds to 3.75 seconds with a fixed 1.5 second delay.';
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+<meta name="robots" content="index,follow" />
+<title>{meta.title}</title>
+<meta name="description" content={meta.description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={meta.title} />
+<meta property="og:description" content={meta.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={shareImage} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:image:alt" content={shareAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image:alt" content={shareAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={meta.title} />
+<meta name="twitter:description" content={meta.description} />
+<meta name="twitter:image" content={shareImage} />
+<link rel="sitemap" type="application/xml" href={withBase('/sitemap-index.xml')} />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="alternate icon" href={withBase('/favicon.ico')} sizes="any" />
+{structuredDataForPage('timing').map(data => <JsonLd data={data} />)}
+<style is:inline>
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -12rem;
+  z-index: 3;
+  padding: 14px;
+  background: white;
+  color: #202345;
+  border-radius: 8px;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7fc;
+  font:
+    16px/1.52 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  color: #151834;
+}
+a {
+  color: #4139bd;
+  text-underline-offset: 4px;
+}
+header,
+main,
+footer {
+  width: min(1040px, 91%);
+  margin: auto;
+}
+header,
+footer,
+.line,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  padding: 23px 0;
+  border-bottom: 1px solid #d9dbea;
+}
+.brand {
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  gap: 10px;
+}
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: #4c46d5;
+  padding: 0 8px;
+  height: 36px;
+  border-radius: 11px;
+}
+.bars i {
+  border-radius: 3px;
+  width: 3px;
+  height: 11px;
+  background: white;
+}
+.bars i:nth-child(2) {
+  height: 19px;
+}
+.bars i:nth-child(3) {
+  height: 14px;
+}
+.bars i:last-child {
+  height: 7px;
+}
+small,
+footer,
+.meta {
+  font-size: 14px;
+  color: #515673;
+}
+.kicker {
+  font-size: 12px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #4a43ce;
+  font-weight: 800;
+}
+.intro {
+  margin: 42px auto 28px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 6.3vw, 72px);
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  margin: 10px 0 15px;
+}
+.intro p {
+  color: #484e6b;
+  max-width: 680px;
+  font-size: 18px;
+}
+h2 {
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+h3 {
+  font-size: 17px;
+}
+.tool {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  background: white;
+  border: 1px solid #d8dbe9;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px #24264a0a;
+}
+.controls,
+.viewer {
+  min-width: 0;
+  padding: clamp(21px, 3vw, 35px);
+}
+.viewer {
+  background: #181a36;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+.viewer .kicker {
+  color: #b8b3ff;
+}
+.viewer small,
+.viewer .meta {
+  color: #c5c9e0;
+}
+button,
+.btn {
+  display: inline-block;
+  border: 0;
+  font: inherit;
+  font-weight: 650;
+  background: #4e47d6;
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 12px;
+}
+button:hover,
+.btn:hover {
+  background: #332d9d;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ghost,
+.ghost:hover {
+  color: #453cc9;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+  padding: 8px 0;
+}
+:focus-visible {
+  outline: 3px solid #242061;
+  outline-offset: 3px;
+}
+#rows:focus-visible {
+  outline-color: #9debd7;
+}
+.file {
+  background: #f1f0ff;
+  color: #3732ae;
+  padding: 10px 16px;
+}
+.file:hover {
+  color: white;
+}
+#attachment {
+  margin: 15px 0 5px;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+#reset {
+  padding: 4px 0;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #e2e4ed;
+  margin: 19px 0;
+}
+.directions {
+  gap: 5px;
+  display: flex;
+  background: #eef0f7;
+  padding: 4px;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.directions button {
+  background: transparent;
+  color: #4f5474;
+  font-size: 15px;
+  flex: 1;
+  padding: 10px 4px;
+}
+.directions button[aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 5px #1f264724;
+  color: #3c34be;
+}
+label {
+  font-size: 15px;
+  font-weight: 600;
+}
+#seconds {
+  width: 9rem;
+  max-width: 100%;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 18px;
+  border-radius: 10px;
+  border: 1px solid #717993;
+  padding: 10px;
+  color: inherit;
+}
+.wide {
+  width: 100%;
+  margin-top: 16px;
+}
+.status {
+  margin-top: 12px;
+  color: #505572;
+  font-size: 14px;
+}
+.status.error {
+  color: #ad1c30;
+  font-weight: 600;
+}
+.viewer h2 {
+  font-size: 27px;
+  margin: 10px 0 2px;
+}
+.cue {
+  border-bottom: 1px solid #353959;
+  padding: 17px 0;
+  overflow-wrap: anywhere;
+}
+.cue b {
+  font-weight: 520;
+  display: block;
+  white-space: pre-wrap;
+  margin-top: 4px;
+}
+.times {
+  color: #9debd7;
+  font:
+    14px/1.7 ui-monospace,
+    Menlo,
+    monospace;
+}
+.times span {
+  color: #bec1db;
+}
+#rows {
+  min-height: 100px;
+  max-height: 355px;
+  overflow: auto;
+  margin-top: 6px;
+}
+#previewHelp {
+  margin-top: auto;
+  padding-top: 19px;
+}
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  justify-content: space-between;
+  padding: 27px 31px;
+  margin: 26px 0 38px;
+  background: #e5e6fc;
+  border-radius: 20px;
+}
+.promo p {
+  margin-top: 7px;
+  max-width: 590px;
+}
+.promo .btn {
+  background: #161832;
+  flex: none;
+}
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  color: #454b67;
+}
+.faq h2 {
+  font-size: 18px;
+  letter-spacing: -0.25px;
+  color: #151834;
+  margin-bottom: 5px;
+}
+footer {
+  border-top: 1px solid #d9dbea;
+  margin-top: 34px;
+  padding: 21px 0 40px;
+}
+@media (max-width: 780px) {
+  .tool,
+  .faq {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    margin-top: 30px;
+  }
+  .promo {
+    align-items: start;
+    flex-direction: column;
+    gap: 15px;
+    padding: 23px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .faq {
+    gap: 18px;
+  }
+  header {
+    gap: 8px;
+  }
+  .viewer h2 {
+    font-size: 23px;
+  }
+  .promo .btn {
+    width: 100%;
+  }
+  .times {
+    font-size: 12px;
+  }
+  #rows {
+    max-height: 286px;
+  }
+  .directions button {
+    font-size: 14px;
+  }
+  .line {
+    gap: 8px;
+  }
+}
+</style></head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><div class="brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Video Transcriber</div><a href={withBase('/')}>About the app</a></header>
+<main id="main" tabindex="-1"><div class="intro"><div class="kicker">Free subtitle tool</div><h1>Fix SRT subtitle timing</h1><p>Move all your captions earlier or later by the same amount. Preview the new start times and download a copy. Your file stays in this browser.</p></div>
+<noscript>
+  <style>.tool{display:none}</style>
+  <p>Enable JavaScript to adjust your file locally. To shift by hand, add the same amount to the start and end of every caption. For a delay of 1.5 seconds, 00:00:02,250 becomes 00:00:03,750. Keep a copy of the original file.</p>
+</noscript>
+<section class="tool" aria-label="Subtitle timing editor"><div class="controls">
+<div class="line"><h2>Your subtitles</h2><button class="file" id="pick" aria-describedby="fileinfo">Open SRT file</button><input aria-label="Select SRT subtitles" type="file" id="source" hidden accept=".srt"></div>
+<div id="attachment" role="status"></div><small id="fileinfo">UTF-8 SRT · up to 5 MB and 30,000 captions</small><br><button class="ghost" id="reset">Use sample subtitles</button>
+<hr><h2>Which way?</h2><div class="directions" role="group" aria-label="Shift every caption"><button id="earlier" aria-pressed="false">← Earlier</button><button id="later" aria-pressed="true">Later →</button></div>
+<div class="line"><label for="seconds">Shift in seconds</label><input type="number" id="seconds" aria-describedby="status" min="0.001" max="359999" step="0.001" value="1.5" inputmode="decimal"></div>
+<div role="status" class="status" id="status"></div><button class="wide" id="save" disabled>Download shifted SRT</button></div>
+<div class="viewer"><div class="kicker" id="count">Preview</div><h2 id="change">Caption start times</h2><small>Original → adjusted</small><div id="rows" tabindex="0" role="region" aria-label="Caption preview"></div><small id="previewHelp">Both ends of every caption move together. Caption text and duration stay the same.</small></div></section>
+<aside class="promo"><div><h2>Starting with a video?</h2><p>Video Transcriber for iPhone and iPad can turn speech into editable captions, translate them and export an SRT or a subtitled video.</p><small>Free download with in-app purchases. <a href={withBase('/export-srt-iphone')}>Compare SRT and video exports</a>.</small></div><a class="btn" href={site.timingAppPath}>View on the App Store ↗</a></aside>
+<section class="faq" aria-label="Timing help"><div><h2>Should I shift earlier or later?</h2><p>If a caption shows at 5 seconds but the speaker starts at 7, choose Later and enter 2. If the speaker starts at 3, choose Earlier and enter 2.</p></div><div><h2>What if the delay changes over time?</h2><p>Check a line near the beginning and one near the end. If the gap grows, a single shift won’t fix the whole video. <a href={withBase('/guides/subtitles-drift-out-of-sync')}>Check for progressive drift</a> and adjust the affected sections separately.</p></div></section>
+</main><footer>Video Transcriber · Eli Linden<a href={withBase('/support')}>App support</a></footer>
+<script is:inline>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const demo = `1
+00:00:02,250 --> 00:00:04,150
+The last ferry leaves at six.
+
+2
+00:00:05,000 --> 00:00:06,900
+We can still make it.
+
+3
+00:00:08,250 --> 00:00:10,100
+I'll grab the tickets.`;
+let cues = [],
+  dir = 1,
+  name = '',
+  loaded = 0,
+  shift = 0,
+  valid = false;
+function toMs(s) {
+  const [h, m, sec, ms] = s.split(/[:,]/).map(Number);
+  return ((h * 60 + m) * 60 + sec) * 1000 + ms;
+}
+function stamp(ms) {
+  const n = (x, l = 2) => String(Math.floor(x)).padStart(l, '0');
+  return (
+    n(ms / 3600000) + ':' + n((ms / 60000) % 60) + ':' + n((ms / 1000) % 60) + ',' + n(ms % 1000, 3)
+  );
+}
+function parse(input) {
+  if (input.includes('\0')) throw Error('Use a plain UTF-8 SRT file.');
+  if (input.length > 5000000) throw Error('File too large');
+  const normalized = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  const blocks = normalized.split(/\n(?:[ \t]*\n)+/, 30002);
+  if (blocks.length && !blocks[0].trim()) blocks.shift();
+  if (blocks.length && !blocks[blocks.length - 1].trim()) blocks.pop();
+  if (!blocks.length)
+    throw Error('Check caption 1. Choose an SRT file with at least one complete caption.');
+  blocks[0] = blocks[0].replace(/^\n/, '');
+  const last = blocks.length - 1;
+  blocks[last] = blocks[last].replace(/\n[ \t]*$/, '');
+  if (blocks.length > 30000)
+    throw Error('Check caption count. This tool accepts up to 30,000 captions.');
+  return blocks.map((block, i) => {
+    const first = block.indexOf('\n'),
+      second = block.indexOf('\n', first + 1);
+    const number = first > 0 ? block.slice(0, first) : '';
+    const times = second > first ? block.slice(first + 1, second) : '';
+    const text = second > first ? block.slice(second + 1) : '';
+    const m = times.match(
+      /^(\d\d:[0-5]\d:[0-5]\d,\d{3})[ \t]+-->[ \t]+(\d\d:[0-5]\d:[0-5]\d,\d{3})[ \t]*$/
+    );
+    if (
+      !/^\d+$/.test(number) ||
+      !m ||
+      !text.trim() ||
+      /^[ \t]*\d{1,3}:\d{1,2}:\d{1,2}[,.]\d+[ \t]*-->/m.test(text) ||
+      toMs(m[2]) <= toMs(m[1])
+    )
+      throw Error(
+        'Check caption ' +
+          (i + 1) +
+          '. Use numbered SRT blocks with comma milliseconds, positive duration and a blank line between captions.'
+      );
+    return { number, start: toMs(m[1]), end: toMs(m[2]), text };
+  });
+}
+function stop(s) {
+  valid = false;
+  $('save').disabled = true;
+  $('status').className = 'status error';
+  $('status').textContent = s;
+  $('rows').replaceChildren();
+  $('change').textContent = 'No export yet';
+  $('count').textContent = 'Preview paused';
+}
+function refresh() {
+  $('earlier').setAttribute('aria-pressed', dir === -1);
+  $('later').setAttribute('aria-pressed', dir === 1);
+  if (!cues.length) return;
+  const v = $('seconds').valueAsNumber;
+  if (!$('seconds').validity.valid || !Number.isFinite(v) || v <= 0)
+    return stop('Enter a positive number with up to three decimal places.');
+  shift = dir * Math.round(v * 1000);
+  if (!shift || Math.abs(v * 1000 - Math.round(v * 1000)) > 0.0000001)
+    return stop('Use a whole number of milliseconds.');
+  if (cues.some((c) => c.start + shift < 0))
+    return stop('A caption would start before zero. Use a smaller shift or choose Later.');
+  if (cues.some((c) => c.end + shift >= 360000000))
+    return stop('A caption would reach 100 hours. Use a smaller shift.');
+  $('status').className = 'status';
+  $('status').textContent =
+    dir === 1 ? 'Use Later when text appears too soon.' : 'Use Earlier when text appears too late.';
+  $('change').textContent = v + ' second' + (v === 1 ? '' : 's') + (dir === 1 ? ' later' : ' earlier');
+  $('count').textContent =
+    cues.length > 30
+      ? 'First 30 of ' + cues.length + ' captions'
+      : cues.length + (cues.length === 1 ? ' caption' : ' captions');
+  $('rows').replaceChildren();
+  $('rows').scrollTop = 0;
+  for (const c of cues.slice(0, 30)) {
+    const el = document.createElement('div'),
+      d = document.createElement('div'),
+      t = document.createElement('span'),
+      b = document.createElement('b');
+    el.className = 'cue';
+    d.className = 'times';
+    t.textContent = stamp(c.start) + ' → ';
+    b.dir = 'auto';
+    b.textContent =
+      c.text.length > 400 ? c.text.slice(0, 400).replace(/[\uD800-\uDBFF]$/, '') + '…' : c.text;
+    d.append(t, stamp(c.start + shift));
+    el.append(d, b);
+    $('rows').append(el);
+  }
+  $('save').disabled = false;
+  valid = true;
+}
+function sample() {
+  loaded++;
+  cues = parse(demo);
+  name = 'sample';
+  $('attachment').textContent = 'Sample · Ferry ride.srt';
+  $('seconds').value = '1.5';
+  dir = 1;
+  refresh();
+}
+$('pick').onclick = () => $('source').click();
+$('reset').onclick = sample;
+$('earlier').onclick = () => {
+  dir = -1;
+  refresh();
+};
+$('later').onclick = () => {
+  dir = 1;
+  refresh();
+};
+$('seconds').oninput = refresh;
+$('source').onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const n = ++loaded;
+  e.target.value = '';
+  cues = [];
+  stop('Reading your file…');
+  $('attachment').textContent = f.name;
+  if (!/\.srt$/i.test(f.name) || !f.size || f.size > 5000000)
+    return stop('Choose a nonempty .srt file no larger than 5 MB.');
+  try {
+    const data = await f.arrayBuffer();
+    if (n !== loaded) return;
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(data);
+    cues = parse(text);
+    name = f.name.slice(0, -4);
+    refresh();
+  } catch (err) {
+    if (n === loaded)
+      stop(
+        err.message.startsWith('Check caption')
+          ? err.message
+          : 'Could not read this file. Choose a UTF-8 SRT file.'
+      );
+  }
+};
+$('save').onclick = () => {
+  refresh();
+  if (!valid) return;
+  const s =
+    cues
+      .map(
+        (c) => c.number + '\n' + stamp(c.start + shift) + ' --> ' + stamp(c.end + shift) + '\n' + c.text
+      )
+      .join('\n\n') + '\n';
+  const url = URL.createObjectURL(
+    new Blob([s.replace(/\n/g, '\r\n')], { type: 'application/octet-stream' })
+  );
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name + '-shifted.srt';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+};
+sample();
+</script></body></html>

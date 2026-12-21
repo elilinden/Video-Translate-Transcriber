@@ -38,7 +38,7 @@ Draft B looks messier. It also preserves the name, the quantity and the correcti
 
 ## Is cloud transcription worth trying?
 
-If you’re allowed to send an audio copy and have the necessary Cloud Time, compare the optional High Accuracy Cloud mode with Private On-Device on the **same short passage**. Save each draft before starting another. Check which one preserved the important facts and how long you spent repairing it.
+If you’re allowed to send an audio copy and have the necessary Cloud Time, compare the optional High Accuracy mode with Private On-Device on the **same short passage**. Save each draft before starting another. Check which one preserved the important facts and how long you spent repairing it.
 
 Another pass may help with difficult audio. It can’t guarantee the correct name or recover every word under loud music. If neither draft is clear, leave the uncertainty visible.
 

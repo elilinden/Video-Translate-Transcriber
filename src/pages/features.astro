@@ -11,7 +11,7 @@ import { site } from '../data/site';
   <section class="feature-showcase section-pad">
     <div class="shell showcase-grid">
       <div class="showcase-art pale-panel"><PhoneMockup variant="transcript" /></div>
-      <div class="showcase-copy"><p class="eyebrow">TIMED TRANSCRIPTS</p><h2>See the words in their moment.</h2><p>Build subtitles around when speech happens, then review the text before it becomes part of the final video.</p><ul class="check-list"><li>Spoken-language selection</li><li>Optional High Accuracy Cloud transcription</li><li>Speech Enhancement for Private On-Device transcription</li><li>Editable transcript review</li></ul></div>
+      <div class="showcase-copy"><p class="eyebrow">TIMED TRANSCRIPTS</p><h2>See the words in their moment.</h2><p>Build subtitles around when speech happens, then review the text before it becomes part of the final video.</p><ul class="check-list"><li>Spoken-language selection</li><li>High Accuracy transcription with Cloud Time</li><li>Speech Enhancement for Private On-Device transcription</li><li>Editable transcript review</li></ul></div>
     </div>
   </section>
 
@@ -26,5 +26,5 @@ import { site } from '../data/site';
     <div class="shell"><div class="split-heading"><p class="eyebrow">LANGUAGE CHOICES</p><h2>Check your language pair in the app.</h2></div><p>Availability depends on your processing mode, device, operating system, language pair and installed language models.</p><div class="language-cloud">{site.languages.map((language) => <span>{language}</span>)}</div></div>
   </section>
 
-  <section class="privacy-note section-pad"><div class="shell privacy-note-inner"><span class="lock-shape" aria-hidden="true">⌁</span><div><p class="eyebrow">PRIVATE BY CHOICE</p><h2>Keep it on-device, or choose Cloud accuracy.</h2><p>Private On-Device keeps your media and transcription on your iPhone or iPad. When you choose High Accuracy Cloud, the app uploads an audio-only copy for speech recognition while the original video stays on your device. Translation, subtitle editing, styling, and final video export remain local.</p></div></div></section>
+  <section class="privacy-note section-pad"><div class="shell privacy-note-inner"><span class="lock-shape" aria-hidden="true">⌁</span><div><p class="eyebrow">PRIVATE BY CHOICE</p><h2>Keep it on-device, or choose Cloud accuracy.</h2><p>Private On-Device keeps your media and transcription on your iPhone or iPad. High Accuracy uploads an audio copy for cloud transcription and uses Cloud Time. Translation, subtitle editing, styling, and final video export remain local.</p></div></div></section>
 </BaseLayout>

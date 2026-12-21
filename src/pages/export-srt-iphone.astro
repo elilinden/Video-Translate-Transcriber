@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, withBase } from '../data/site';
+---
+<BaseLayout page="exportGuide">
+  <article class="shell srt-help">
+    <p class="eyebrow">iPhone and iPad guide</p>
+    <h1>How to export an SRT file on iPhone</h1>
+    <p>In Video Transcriber, check your captions and choose the SRT export option. If the iPhone share sheet appears, choose <strong>Save to Files</strong> and pick a folder. You can upload that file alongside the video or edit it later.</p>
+    <section>
+      <h2>From a clip to a subtitle file</h2>
+      <ol>
+        <li>Open your clip from Photos or Files. Choose the spoken language and the language you want to read.</li>
+        <li>Review the result while the clip plays. Tap a line to correct a name or adjust when the words appear.</li>
+        <li>Check the subtitle language before you export. Choose <strong>SRT</strong> to save a separate file. Menu labels can vary by version. If you can’t find the option, <a href={withBase('/support')}>contact support</a>.</li>
+        <li>Save the file, then open it with the same cut of the video in an editor that accepts SRT. Check the first and last lines.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Which file do you need?</h2>
+      <div class="files">
+        <div><h3>Editing or uploading captions</h3><p>Choose SRT. You get a small text file with numbered captions and start and end times. Upload it alongside your video to a service that accepts subtitle files.</p></div>
+        <div><h3>Sending a video to a friend</h3><p>Pick a caption style and position, then export a new video with the words built in. The text stays visible when the video plays, even if the player has no subtitle controls.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Example with Spanish subtitles</h2>
+      <p>Suppose your clip says “The train leaves at seven.” Choose English as the spoken language and Spanish for subtitles. After processing, compare the translation with the original and check it against playback.</p>
+      <pre><code>1
+00:00:04,720 --&gt; 00:00:07,240
+<span lang="es">El tren sale a las siete.</span></code></pre>
+      <p><a href={withBase('/guide-files/train-es.srt')} download="train-es.srt">Download the Spanish sample SRT</a> to try it yourself. The first line starts at 4.720 seconds. Suppose the speaker starts at 5 seconds.</p>
+      <p>Open the sample in the <a href={withBase('/fix-srt-timing')}>free subtitle timing tool</a>. Select <strong>Later</strong> and enter <strong>0.28</strong> seconds. The line now runs from 5.000 to 7.520 seconds.</p>
+      <p>Use a single shift only when every line is off by the same amount. For one late line, adjust just that caption in the editor. If the delay gets worse as the video plays, <a href={withBase('/guides/subtitles-drift-out-of-sync')}>check for subtitle drift</a>.</p>
+    </section>
+    <section>
+      <h2>Before you transcribe</h2>
+      <p>Under <strong>Processing</strong>, choose <strong>Private On-Device</strong> for local transcription. Apple language support is required and a download may be needed. The optional <strong>High Accuracy</strong> setting uploads an audio copy for cloud transcription and uses Cloud Time. Available languages depend on your device and processing mode.</p>
+      <a class="button" href={site.appPath}>View on the App Store</a>
+      <p>Free download with in-app purchases. <a href={withBase('/pricing')}>Check access options</a>.</p>
+    </section>
+  </article>
+</BaseLayout>
+<style>
+.srt-help{max-width:850px;padding-block:clamp(36px,7vw,90px)}
+.srt-help h1{margin:20px 0;font-size:clamp(2.35rem,6vw,5.5rem);line-height:1.04}
+.srt-help h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.12;margin-bottom:16px}
+.srt-help h3{font-size:1.35rem;line-height:1.15}
+.srt-help p{margin:16px 0;line-height:1.6}
+.srt-help section{margin:44px 0}
+.srt-help li{margin:.8rem 0;line-height:1.6}
+.srt-help :is(p,li) a{text-decoration:underline;text-underline-offset:4px;color:var(--violet-dark)}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px}
+.files div,pre{padding:clamp(14px,3vw,26px);border-radius:20px;background:#ececfc}
+pre{color:#caffed;background:#181a36;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(.75rem,2vw,1.12rem)}
+</style>

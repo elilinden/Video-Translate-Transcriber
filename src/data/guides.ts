@@ -1,5 +1,5 @@
 import type { MarkdownInstance } from 'astro';
-import { withBase } from './site';
+import { site, withBase } from './site';
 
 export interface Guide {
   order: number;
@@ -19,7 +19,7 @@ export const articles = Object.values(sources).sort((a, b) => a.frontmatter.orde
 export const guides = articles.map(article => article.frontmatter);
 export const groups = [...new Set(guides.map(g => g.group))];
 export const guideHref = (slug?: string) => withBase(slug ? '/guides/' + slug + '/' : '/guides/');
-export const guideStoreUrl = 'https://apps.apple.com/app/apple-store/id6790999008?pt=128445076&ct=video_guides&mt=8';
+export const guideStoreUrl = site.appPath;
 const bySlug = new Map(guides.map(g => [g.slug, g]));
 if (bySlug.size !== guides.length) throw new Error('Duplicate guide slug.');
 export function findGuide(slug: string) {

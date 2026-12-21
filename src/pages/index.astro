@@ -11,16 +11,16 @@ import { featureCards, site, withBase } from '../data/site';
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow"><span class="pulse-dot"></span>{site.announcement}</p>
         <h1>Translate video. <em>Save subtitles.</em></h1>
-        <p class="hero-lede">Edit each line as your video plays. Export an SRT file for another editor or a new video with the captions built in.</p>
+        <p class="hero-lede">Turn speech into captions on iPhone or iPad. Edit each line, then save an SRT file or a video with subtitles.</p>
         <div class="button-row">
           <a class="button" href={withBase(site.appPath)}>View on the App Store <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href={withBase('/how-it-works')}>See how it works <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href={withBase('/fix-srt-timing')}>Fix SRT timing for free <span aria-hidden="true">→</span></a>
         </div>
-        <p class="micro-copy">Choose on-device or optional Cloud transcription. Language availability varies by device and language pair.</p>
+        <p class="micro-copy">Free download with in-app purchases. The timing tool runs free in your browser.</p>
       </div>
-      <div class="hero-art" aria-label="Video Transcriber: Subtitles app preview">
-        <span class="hero-sticker sticker-one">SPEAK<br />FREELY</span>
-        <span class="hero-sticker sticker-two">SRT<br />+ VIDEO</span>
+      <div class="hero-art" role="group" aria-label="Video Transcriber subtitle illustration">
+        <span class="hero-sticker sticker-one">EDIT<br />TIMING</span>
+        <span class="hero-sticker sticker-two">SRT OR<br />VIDEO</span>
         <PhoneMockup variant="transcript" />
         <span class="hero-orbit orbit-one" aria-hidden="true"></span>
         <span class="hero-orbit orbit-two" aria-hidden="true"></span>
@@ -30,7 +30,7 @@ import { featureCards, site, withBase } from '../data/site';
 
   <section class="language-strip" aria-label="Supported languages">
     <div class="shell language-strip-inner">
-      <p>From the first word to the final frame</p>
+      <p>Choices vary by mode, device and language pair</p>
       <div class="language-list">
         {site.languages.slice(0, 8).map((language) => <span>{language}</span>)}
         <span class="language-plus">+ more</span>
@@ -61,10 +61,10 @@ import { featureCards, site, withBase } from '../data/site';
   <section class="section-pad spotlight-section">
     <div class="shell spotlight-grid">
       <div class="spotlight-copy">
-        <p class="eyebrow">BUILT FOR THE EDIT</p>
-        <h2>Less fiddling. More finishing.</h2>
-        <p>Review the transcript, change the language, then shape subtitles that stay readable without taking over the frame.</p>
-        <a class="button button-dark" href={withBase('/features')}>Explore features <span aria-hidden="true">→</span></a>
+        <p class="eyebrow">EXPORT GUIDE</p>
+        <h2>SRT file or captioned video?</h2>
+        <p>Turn “The train leaves at seven.” into <span lang="es">“El tren sale a las siete.”</span> Save the timed words separately or keep them on screen during playback.</p>
+        <a class="button button-dark" href={withBase('/export-srt-iphone')}>Compare exports <span aria-hidden="true">→</span></a>
       </div>
       <div class="spotlight-art"><PhoneMockup variant="style" /></div>
     </div>

@@ -1,7 +1,7 @@
 ---
 slug: "video-transcription-languages"
 title: "Which languages can Video Transcriber handle on iPhone?"
-seoTitle: "Video transcription languages and translation pairs on iPhone"
+seoTitle: "iPhone video transcription languages and translation pairs"
 description: "Check which languages Video Transcriber lists for iPhone, how speech support differs from the app’s menus and how to test a subtitle pair."
 standfirst: "Check your spoken language, subtitle language and downloaded models separately."
 related: ["best-multilingual-video-transcription-app", "translate-video-to-english-iphone", "transcribe-bilingual-video"]
